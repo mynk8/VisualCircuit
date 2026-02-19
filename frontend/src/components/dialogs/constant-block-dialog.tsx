@@ -1,6 +1,4 @@
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, TextField } from '@mui/material';
-import Checkbox from '@mui/material/Checkbox/Checkbox';
-import FormControlLabel from '@mui/material/FormControlLabel/FormControlLabel';
+import { Button, Checkbox, Dialog, DialogActions, DialogContent, DialogContentText, FormControlLabel, TextField } from '@mui/material';
 import React, { ChangeEvent, useState } from 'react';
 import { create, InstanceProps } from '../../utils/promise-dialog';
 import { ConstantBlockModelOptions } from '../blocks/basic/constant/constant-model';

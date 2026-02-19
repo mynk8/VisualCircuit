@@ -28,7 +28,7 @@ interface FileHelper {
 function MenuBar(props: MenuBarProps) {
 
     const theme = useTheme();
-    const isDark = theme.palette.type === 'dark';
+    const isDark = theme.palette.mode === 'dark';
     const projectReader: FileHelper = { 'fileName': '', 'reader': new FileReader() };
     const blockReader: FileHelper = { 'fileName': '', 'reader': new FileReader() };
     const { editor } = props;
