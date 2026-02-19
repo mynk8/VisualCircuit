@@ -1,6 +1,6 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText, TextField } from '@material-ui/core';
 import React, { ChangeEvent, useState } from 'react';
-import { create, InstanceProps } from 'react-modal-promise';
+import { create, InstanceProps } from '../../utils/promise-dialog';
 import { ProjectInfo } from '../../core/constants';
 
 interface ProjectInfoDialogProps extends InstanceProps<ProjectInfo>, Partial<ProjectInfo> { };

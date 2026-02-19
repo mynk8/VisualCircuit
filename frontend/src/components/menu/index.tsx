@@ -29,8 +29,8 @@ function MenuBar(props: MenuBarProps) {
 
     const theme = useTheme();
     const isDark = theme.palette.type === 'dark';
-    const projectReader : FileHelper = {'fileName': '', 'reader': new FileReader()};
-    const blockReader: FileHelper = {'fileName': '', 'reader': new FileReader()};
+    const projectReader: FileHelper = { 'fileName': '', 'reader': new FileReader() };
+    const blockReader: FileHelper = { 'fileName': '', 'reader': new FileReader() };
     const { editor } = props;
 
     /**
@@ -94,8 +94,8 @@ function MenuBar(props: MenuBarProps) {
      * @param _event Mouse click event. Unused
      */
     const saveBlockAsync = async (_event: ClickEvent) => {
-        const completed = await editor.editBlock(); 
-        if(completed){
+        const completed = await editor.editBlock();
+        if (completed) {
             const model = editor.serialise();
             const url = textFile2DataURL(JSON.stringify(model), 'text/json');
             const link = document.getElementById('saveProjectLink');
@@ -109,7 +109,7 @@ function MenuBar(props: MenuBarProps) {
             }
         }
     };
-    
+
     const saveBlock = (_event: ClickEvent) => {
         saveBlockAsync(_event).catch(error => {
             console.error('Error saving block:', error);
@@ -165,13 +165,14 @@ function MenuBar(props: MenuBarProps) {
     const buildAndDownload = (_event: ClickEvent) => {
         const model = editor.serialise();
         let filename = editor.getName();
-        if (process.env.REACT_APP_BACKEND_HOST && model) {
-            const url = process.env.REACT_APP_BACKEND_HOST + 'build'
-            const headers: HeadersInit = {'Content-Type': 'application/json'};
+        if (import.meta.env.VITE_BACKEND_HOST && model) {
+            const url = import.meta.env.VITE_BACKEND_HOST + 'build'
+            const headers: HeadersInit = { 'Content-Type': 'application/json' };
             fetch(url, {
                 method: 'POST',
                 body: JSON.stringify(model),
-                headers:  headers}
+                headers: headers
+            }
             ).then((response) => {
                 if (response.ok) {
                     // Get the filename
@@ -207,7 +208,7 @@ function MenuBar(props: MenuBarProps) {
             alert('Canvas area not found.');
             return;
         }
-       // The promise chain ensures the handler executes synchronously within the menu component.
+        // The promise chain ensures the handler executes synchronously within the menu component.
 
         html2canvas(container as HTMLElement, { backgroundColor: null })
             .then((canvas: HTMLCanvasElement) => {

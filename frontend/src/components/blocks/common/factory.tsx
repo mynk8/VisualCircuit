@@ -20,16 +20,16 @@ import cloneDeep from 'lodash.clonedeep';
  * Port model for wires which bend at 90 degrees. Unused as of now.
  */
 export class RightAnglePortModel extends DefaultPortModel {
-	createLinkModel(_factory?: AbstractModelFactory<LinkModel>): LinkModel {
-		return new RightAngleLinkModel();
-	}
+    createLinkModel(_factory?: AbstractModelFactory<LinkModel>): LinkModel {
+        return new RightAngleLinkModel();
+    }
 
     link<T extends LinkModel>(port: PortModel, factory?: AbstractModelFactory<T>): T {
-		let link = this.createLinkModel(factory);
-		link.setSourcePort(this);
-		link.setTargetPort(port);
-		return link as T;
-	}
+        let link = this.createLinkModel(factory);
+        link.setSourcePort(this);
+        link.setTargetPort(port);
+        return link as T;
+    }
 }
 
 /**
@@ -48,25 +48,27 @@ export const createPortModel = (options: BasePortModelOptions) => {
         default:
             return new DefaultPortModel(options);
     }
-    
+
 }
 
 /**
  * Helper function to edit a block.
  * @param node Block to be edited
  */
-export const editBlock = async (node : NodeModel) => {
+export const editBlock = async (node: NodeModel) => {
     var data;
     try {
         if (node instanceof ConstantBlockModel) {
-            data = await createConstantDialog({isOpen: true, name: node.getData().name, local: node.getData().local});
+            data = await createConstantDialog({ isOpen: true, name: node.getData().name, local: node.getData().local });
             node.setData(data);
         } else if (node instanceof CodeBlockModel) {
-            data = await createCodeDialog({isOpen: true, 
-                inputs: node.getInputNames(), outputs: node.getOutputNames(), params: node.getParameterNames()});
+            data = await createCodeDialog({
+                isOpen: true,
+                inputs: node.getInputNames(), outputs: node.getOutputNames(), params: node.getParameterNames()
+            });
             node.setData(data);
         } else if (node instanceof InputBlockModel || node instanceof OutputBlockModel) {
-            data = await createIODialog({isOpen: true, name: node.getData().name});
+            data = await createIODialog({ isOpen: true, name: node.getData().name });
             node.setData(data);
         }
     } catch (error) {
@@ -87,25 +89,26 @@ export const createBlock = async (name: string, blockCount: number) => {
     try {
         switch (name) {
             case 'basic.constant':
-                data = await createConstantDialog({isOpen: true});
+                data = await createConstantDialog({ isOpen: true });
                 // This is workaround to indicate how blocks should be sorted
                 data.id = blockCount.toString().padStart(4, '0') + '-' + Toolkit.UID();
                 block = new ConstantBlockModel(data)
                 break;
             case 'basic.code':
-                data = await createCodeDialog({isOpen: true});
+                data = await createCodeDialog({ isOpen: true });
                 block = new CodeBlockModel(data);
                 break;
             case 'basic.input':
-                data = await createIODialog({isOpen: true});
+                data = await createIODialog({ isOpen: true });
                 block = new InputBlockModel(data);
                 break;
             case 'basic.output':
-                data = await createIODialog({isOpen: true});
+                data = await createIODialog({ isOpen: true });
                 block = new OutputBlockModel(data);
                 break;
             default:
-                data = await getCollectionBlock(name);
+                const collectionBlock: any = await getCollectionBlock(name);
+                data = collectionBlock.default || collectionBlock;
                 block = loadPackage(data);
                 break;
         }
@@ -126,13 +129,13 @@ export const createComposedBlock = async (type: string, name: string) => {
     try {
         switch (type) {
             case 'basic.input':
-                block = new InputBlockModel({name:name});
+                block = new InputBlockModel({ name: name });
                 break;
             case 'basic.output':
-                block = new OutputBlockModel({name:name});
+                block = new OutputBlockModel({ name: name });
                 break;
             default:
-                
+
         }
     } catch (error) {
         console.log(error);
@@ -155,7 +158,7 @@ export const createComposedBlock = async (type: string, name: string) => {
  */
 export const loadPackage = (jsonModel: any) => {
     const { editor: originalEditor, design: originalDesign } = jsonModel;
-    
+
     // Clone the original jsonModel to work on copies
     const tempJsonModelDesign = cloneDeep(originalDesign);
     const tempJsonModelEditor = cloneDeep(originalEditor);

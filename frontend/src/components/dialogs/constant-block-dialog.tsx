@@ -2,7 +2,7 @@ import { Button, Dialog, DialogActions, DialogContent, DialogContentText, TextFi
 import Checkbox from '@material-ui/core/Checkbox/Checkbox';
 import FormControlLabel from '@material-ui/core/FormControlLabel/FormControlLabel';
 import React, { ChangeEvent, useState } from 'react';
-import { create, InstanceProps } from 'react-modal-promise';
+import { create, InstanceProps } from '../../utils/promise-dialog';
 import { ConstantBlockModelOptions } from '../blocks/basic/constant/constant-model';
 
 
@@ -14,7 +14,7 @@ import { ConstantBlockModelOptions } from '../blocks/basic/constant/constant-mod
  *          onReject: Will be called to indicate failure.
  *        }
  */
-const ConstantBlockDialog = ({ isOpen, onResolve, onReject, name: _name, local: _local}: InstanceProps<ConstantBlockModelOptions> & Partial<ConstantBlockModelOptions>) => {
+const ConstantBlockDialog = ({ isOpen, onResolve, onReject, name: _name, local: _local }: InstanceProps<ConstantBlockModelOptions> & Partial<ConstantBlockModelOptions>) => {
 
 
   const [name, setName] = useState(_name || '');

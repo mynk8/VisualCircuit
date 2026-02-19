@@ -1,9 +1,9 @@
 import { Button, Checkbox, Dialog, DialogActions, DialogContent, DialogContentText } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
-import { create, InstanceProps } from 'react-modal-promise';
+import { create, InstanceProps } from '../../utils/promise-dialog';
 import { BlockData } from '../../core/constants';
 
-interface BlockDialogProps extends InstanceProps<BlockData>, Partial<BlockData> { 
+interface BlockDialogProps extends InstanceProps<BlockData>, Partial<BlockData> {
     getGInputsOutput: () => [{ indexOne: number, label: string, id: string }[], { indexTwo: number, label: string, id: string }[]];
 };
 
@@ -55,10 +55,10 @@ const BlockDialog = ({ isOpen, onResolve, onReject, getGInputsOutput, selectedIn
             maxWidth='md'
             aria-labelledby="form-dialog-title">
             <DialogContent>
-    <DialogContentText>
-        Edit Block
-    </DialogContentText>
-    
+                <DialogContentText>
+                    Edit Block
+                </DialogContentText>
+
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '20px' }}>
                     <div style={{ flex: 1, minHeight: '200px', display: 'flex', flexDirection: 'column' }}>
                         <strong>Global Input</strong>
@@ -90,7 +90,7 @@ const BlockDialog = ({ isOpen, onResolve, onReject, getGInputsOutput, selectedIn
                     </div>
                 </div>
                 Note: Only the acceptable ports for Global are mentioned above. For more information about Global port rules, please refer to the documentation.
-                
+
             </DialogContent>
             <DialogActions>
                 <Button onClick={() => onReject()}>

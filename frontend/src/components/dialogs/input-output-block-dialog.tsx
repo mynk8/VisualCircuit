@@ -1,6 +1,6 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText, TextField } from '@material-ui/core';
 import React, { ChangeEvent, useState } from 'react';
-import { create, InstanceProps } from 'react-modal-promise';
+import { create, InstanceProps } from '../../utils/promise-dialog';
 import { InputBlockModelOptions } from '../blocks/basic/input/input-model';
 
 
@@ -56,7 +56,7 @@ const IOBlockDialog = ({ isOpen, onResolve, onReject, name: _name }: InstancePro
       <DialogContent>
         <DialogContentText>
           Enter the name
-          </DialogContentText>
+        </DialogContentText>
         <TextField
           autoFocus
           margin="dense"
@@ -72,10 +72,10 @@ const IOBlockDialog = ({ isOpen, onResolve, onReject, name: _name }: InstancePro
       <DialogActions>
         <Button onClick={() => onReject()}>
           Cancel
-          </Button>
+        </Button>
         <Button onClick={handleSubmit}>
           Ok
-          </Button>
+        </Button>
       </DialogActions>
     </Dialog>
   )
