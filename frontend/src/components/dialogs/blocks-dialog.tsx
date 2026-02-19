@@ -1,4 +1,4 @@
-import { Button, Checkbox, Dialog, DialogActions, DialogContent, DialogContentText } from '@material-ui/core';
+import { Button, Checkbox, Dialog, DialogActions, DialogContent, DialogContentText } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { create, InstanceProps } from '../../utils/promise-dialog';
 import { BlockData } from '../../core/constants';

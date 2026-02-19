@@ -1,4 +1,4 @@
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, TextField } from '@material-ui/core';
+import { Button, Dialog, DialogActions, DialogContent, DialogContentText, TextField } from '@mui/material';
 import React, { useState } from 'react';
 import { create, InstanceProps } from '../../utils/promise-dialog';
 import { CodeBlockModelOptions } from '../blocks/basic/code/code-model';

@@ -1,4 +1,4 @@
-import { createMuiTheme, ThemeProvider } from '@material-ui/core';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
 import React, { useState } from 'react';
 import { ModalContainer } from './utils/promise-dialog';
 import './App.scss';
@@ -10,9 +10,9 @@ import Board from './pages/board';
 /**
  * Use default dark theme from Material UI
  */
-const darkTheme = createMuiTheme({
+const darkTheme = createTheme({
   palette: {
-    type: 'dark',
+    mode: 'dark',
   },
 });
 

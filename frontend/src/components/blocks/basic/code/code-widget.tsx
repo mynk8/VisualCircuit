@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, TextField, InputAdornment } from '@material-ui/core';
+import { Card, CardContent, CardHeader, TextField, InputAdornment } from '@mui/material';
 import MonacoEditor from "@monaco-editor/react";
 import { DiagramEngine } from '@projectstorm/react-diagrams-core';
 import CSS from 'csstype';

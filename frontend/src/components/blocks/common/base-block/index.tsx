@@ -1,4 +1,4 @@
-import useTheme from '@material-ui/core/styles/useTheme';
+import useTheme from '@mui/material/styles/useTheme';
 import { ControlledMenu, MenuItem, useMenuState } from '@szhsin/react-menu';
 import React, { MouseEvent, useState } from 'react';
 

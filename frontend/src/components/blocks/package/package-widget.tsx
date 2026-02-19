@@ -1,5 +1,5 @@
-import Card from "@material-ui/core/Card";
-import CardContent from "@material-ui/core/CardContent";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
 import { DiagramEngine } from "@projectstorm/react-diagrams";
 import React from "react";
 import Editor from "../../../core/editor";

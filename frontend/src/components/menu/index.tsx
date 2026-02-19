@@ -1,4 +1,4 @@
-import { AppBar, Button, Toolbar, useTheme } from '@material-ui/core';
+import { AppBar, Button, Toolbar, useTheme } from '@mui/material';
 import { ClickEvent, Menu, MenuItem, SubMenu } from '@szhsin/react-menu';
 import html2canvas from 'html2canvas';
 import React, { ChangeEvent } from 'react';

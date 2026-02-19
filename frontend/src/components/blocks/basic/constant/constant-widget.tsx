@@ -1,4 +1,4 @@
-import { Card, CardContent, TextField } from '@material-ui/core';
+import { Card, CardContent, TextField } from '@mui/material';
 import { DiagramEngine } from '@projectstorm/react-diagrams-core';
 import React, { ChangeEvent } from 'react';
 import Editor from '../../../../core/editor';
